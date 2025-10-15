@@ -1,0 +1,167 @@
+
+<div class="container">
+  <h2>Gestion des Médicaments</h2>
+
+  <div class="header-actions">
+    <button class="btn btn-primary" (click)="afficherFormulaire()">
+      ➕ Nouveau Médicament
+    </button>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        [value]="recherche()"
+        (input)="recherche.set($any($event.target).value)"
+        placeholder="Rechercher par nom ou catégorie..."
+        class="form-control"
+        aria-label="Rechercher des médicaments"
+        title="Rechercher par nom ou catégorie">
+      <button (click)="reinitialiserRecherche()" class="btn btn-secondary">
+        🔄 Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- Formulaire Ajout/Modification -->
+  <div *ngIf="afficherForm()" class="form-container">
+    <h3>{{ medicamentEdit() ? 'Modifier le médicament' : 'Nouveau Médicament' }}</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nom">Nom *</label>
+        <input
+          type="text"
+          id="nom"
+          [(ngModel)]="nouveauMedicament.nom"
+          class="form-control"
+          placeholder="Nom du médicament"
+          aria-label="Nom du médicament"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="categorie">Catégorie *</label>
+        <input
+          type="text"
+          id="categorie"
+          [(ngModel)]="nouveauMedicament.categorie"
+          class="form-control"
+          placeholder="Catégorie du médicament"
+          aria-label="Catégorie du médicament"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="prix">Prix (FCFA) *</label>
+        <input
+          type="number"
+          id="prix"
+          [(ngModel)]="nouveauMedicament.prix"
+          min="0"
+          class="form-control"
+          placeholder="0"
+          aria-label="Prix du médicament en FCFA"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="quantite">Quantité *</label>
+        <input
+          type="number"
+          id="quantite"
+          [(ngModel)]="nouveauMedicament.quantite"
+          min="0"
+          class="form-control"
+          placeholder="0"
+          aria-label="Quantité en stock"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="seuilAlerte">Seuil d'Alerte</label>
+        <input
+          type="number"
+          id="seuilAlerte"
+          [(ngModel)]="nouveauMedicament.seuilAlerte"
+          min="1"
+          class="form-control"
+          placeholder="10"
+          aria-label="Seuil d'alerte pour le stock">
+        <small>Alerte quand stock est inférieur à {{ nouveauMedicament.seuilAlerte }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="dateExpiration">Date d'expiration</label>
+        <input
+          type="date"
+          id="dateExpiration"
+          [(ngModel)]="nouveauMedicament.dateExpiration"
+          class="form-control"
+          aria-label="Date d'expiration du médicament">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        class="btn btn-success"
+        (click)="medicamentEdit() ? modifierMedicament() : ajouterMedicament()"
+        [disabled]="!nouveauMedicament.nom || !nouveauMedicament.categorie || nouveauMedicament.prix <= 0"
+        [attr.aria-label]="medicamentEdit() ? 'Modifier le médicament' : 'Ajouter le médicament'">
+        {{ medicamentEdit() ? 'Modifier' : 'Ajouter' }}
+      </button>
+      <button
+        class="btn btn-secondary"
+        (click)="annulerFormulaire()"
+        aria-label="Annuler l'opération">
+        Annuler
+      </button>
+    </div>
+  </div>
+
+  <!-- afficher les information des medicaments sous forme de tableau -->
+  <div class="table-container">
+    <table class="medicaments-table" aria-label="Liste des médicaments">
+      <thead>
+        <tr>
+          <th scope="col">Nom</th>
+          <th scope="col">Catégorie</th>
+          <th scope="col">Quantité</th>
+          <th scope="col">Prix</th>
+          <th scope="col">Expiration</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="medicamentsFiltres().length === 0">
+          <td colspan="6" class="no-data">Aucun médicament disponible</td>
+        </tr>
+        <tr
+          *ngFor="let medicament of medicamentsFiltres()"
+          [class.low-stock]="medicament.quantite < (medicament.seuilAlerte || 10)"
+          [attr.aria-label]="'Médicament ' + medicament.nom + ' en stock: ' + medicament.quantite + ' unités'">
+          <td>{{ medicament.nom }}</td>
+          <td>{{ medicament.categorie }}</td>
+          <td>{{ medicament.quantite }}</td>
+          <td>{{ medicament.prix | currency:'XOF':'symbol' }}</td>
+          <td>{{ medicament.dateExpiration | date:'dd/MM/yyyy' }}</td>
+          <td class="actions">
+            <button
+              (click)="editerMedicament(medicament)"
+              class="btn-edit"
+              title="Modifier"
+              aria-label="Modifier le médicament {{ medicament.nom }}">
+              ✏️
+            </button>
+            <button
+              (click)="supprimerMedicament(medicament.id)"
+              class="btn-delete"
+              title="Supprimer"
+              aria-label="Supprimer le médicament {{ medicament.nom }}">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

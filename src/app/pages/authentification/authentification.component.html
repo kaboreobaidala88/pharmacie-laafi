@@ -1,0 +1,105 @@
+<div class="auth-container">
+  <div class="auth-card">
+
+    <!-- En-tête -->
+    <div class="auth-header">
+      <div class="logo">
+        <div class="logo-icon">💊</div>
+        <h1>PharmaTrack</h1>
+      </div>
+      <p class="subtitle">Connectez-vous à votre espace pharmacie</p>
+    </div>
+
+    <!-- Formulaire -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+
+      <!-- Nom d'utilisateur -->
+      <div class="form-group">
+        <label>
+          <span class="label-icon">👤</span>
+          Nom d'utilisateur
+        </label>
+        <div class="input-container">
+          <span class="input-icon">👤</span>
+          <input
+            type="text"
+            formControlName="username"
+            placeholder="Entrez votre nom d'utilisateur"
+            [class.error]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+        </div>
+        <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+             class="error-message">
+          <span class="error-icon">⚠️</span>
+          Le nom d'utilisateur est requis
+        </div>
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="form-group">
+        <label>
+          <span class="label-icon">🔒</span>
+          Mot de passe
+        </label>
+        <div class="input-container">
+          <span class="input-icon">🔒</span>
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="Entrez votre mot de passe"
+            [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        </div>
+        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+             class="error-message">
+          <span class="error-icon">⚠️</span>
+          Le mot de passe est requis
+        </div>
+      </div>
+
+      <!-- Sélection du rôle -->
+      <div class="role-selection">
+        <div class="role-option">
+          <input type="radio" id="admin" formControlName="role" value="admin">
+          <label for="admin" class="role-card">
+            <div class="role-icon">👨‍💼</div>
+            <div class="role-name">Administrateur</div>
+          </label>
+        </div>
+        <div class="role-option">
+          <input type="radio" id="user" formControlName="role" value="user">
+          <label for="user" class="role-card">
+            <div class="role-icon">👩‍💼</div>
+            <div class="role-name">Utilisateur</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Bouton de connexion -->
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="!isLoading" class="button-icon">🚀</span>
+        <div *ngIf="isLoading" class="loading-spinner"></div>
+        {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+
+    </form>
+
+    <!-- Pied de page -->
+    <div class="auth-footer">
+      <div class="demo-credentials">
+        <h4>Comptes de démonstration :</h4>
+        <div class="credential">
+          <span>Admin :</span>
+          <span class="value">admin / admin123</span>
+        </div>
+        <div class="credential">
+          <span>Utilisateur :</span>
+          <span class="value">user / user123</span>
+        </div>
+      </div>
+      <p class="version">PharmaTrack v1.0 • Burkina Faso</p>
+    </div>
+
+  </div>
+</div>

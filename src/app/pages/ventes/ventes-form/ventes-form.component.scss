@@ -1,0 +1,502 @@
+.vente-form-container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: slideInUp 0.4s ease-out;
+
+  h3 {
+    color: #2c5530;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 2px solid #e8f5e8;
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    &::before {
+      content: "💰";
+      font-size: 1.3rem;
+    }
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::after {
+      content: "*";
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+
+    &[for="medicamentId"]::before {
+      content: "💊";
+      font-size: 1.1rem;
+    }
+
+    &[for="quantite"]::before {
+      content: "📦";
+      font-size: 1.1rem;
+    }
+  }
+
+  select, input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    color: #1f2937;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #2c5530;
+      box-shadow: 0 0 0 3px rgba(44, 85, 48, 0.1);
+      background: #f8fff8;
+    }
+
+    &:hover {
+      border-color: #d1d5db;
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+
+    &.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      background: #fef2f2;
+    }
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+
+    option {
+      padding: 8px;
+      font-size: 0.95rem;
+    }
+  }
+
+  input[type="number"] {
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    -moz-appearance: textfield;
+  }
+}
+
+
+.error-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+
+  div {
+    color: #ef4444;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #fef2f2;
+    border-radius: 6px;
+    border-left: 3px solid #ef4444;
+
+    &::before {
+      content: "⚠️";
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #ef4444;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid #ef4444;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+
+  &::before {
+    content: "❌";
+    font-size: 1rem;
+  }
+}
+
+
+.vente-info {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  margin-top: 10px;
+  animation: fadeIn 0.3s ease-out;
+
+  .info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e9ecef;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      color: #6c757d;
+      font-size: 0.95rem;
+    }
+
+    strong {
+      color: #2c5530;
+      font-size: 1rem;
+      font-weight: 600;
+
+      &.low-stock {
+        color: #ef4444;
+        background: #fef2f2;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        animation: pulse 2s infinite;
+
+        &::after {
+          content: " ⚠️";
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+
+  .btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+
+    &:focus {
+      outline: 3px solid rgba(44, 85, 48, 0.3);
+      outline-offset: 2px;
+    }
+
+    &.btn-primary {
+      background: linear-gradient(135deg, #2c5530, #3a6b3a);
+      color: white;
+      box-shadow: 0 4px 12px rgba(44, 85, 48, 0.3);
+
+      &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #1e3a23, #2c5530);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(44, 85, 48, 0.4);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      &::before {
+        content: "💾";
+        font-size: 1.1rem;
+      }
+    }
+
+    &.btn-secondary {
+      background: white;
+      color: #6c757d;
+      border: 2px solid #e5e7eb;
+
+      &:hover:not(:disabled) {
+        background: #f8f9fa;
+        border-color: #d1d5db;
+        color: #374151;
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &::before {
+        content: "↩️";
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+.loading-indicator {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.valid-feedback {
+  color: #10b981;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &::before {
+    content: "✅";
+    font-size: 0.8rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .vente-form-container {
+    padding: 20px;
+    margin: 10px;
+    border-radius: 12px;
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 12px;
+
+    .btn {
+      flex: none;
+    }
+  }
+
+  .vente-info {
+    padding: 15px;
+
+    .info-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+
+      strong {
+        align-self: flex-end;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .vente-form-container {
+    padding: 15px;
+
+    h3 {
+      font-size: 1.2rem;
+    }
+  }
+
+  .form-group {
+    select, input {
+      padding: 10px 14px;
+      font-size: 0.95rem;
+    }
+  }
+
+  .vente-info {
+    padding: 12px;
+
+    .info-item {
+      span, strong {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .vente-form-container {
+    background: #2d3748;
+    color: #e9ecef;
+  }
+
+  .form-group {
+    label {
+      color: #e9ecef;
+    }
+
+    select, input {
+      background: #4a5568;
+      border-color: #718096;
+      color: #e9ecef;
+
+      &:focus {
+        border-color: #4dab7d;
+        box-shadow: 0 0 0 3px rgba(77, 171, 125, 0.2);
+        background: #2d4a3a;
+      }
+
+      &.error {
+        border-color: #fc8181;
+        background: #4a2525;
+      }
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a0aec0'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    }
+  }
+
+  .vente-info {
+    background: #4a5568;
+    border-color: #718096;
+
+    .info-item {
+      border-color: #718096;
+
+      span {
+        color: #a0aec0;
+      }
+
+      strong {
+        color: #4dab7d;
+
+        &.low-stock {
+          color: #fc8181;
+          background: #4a2525;
+        }
+      }
+    }
+  }
+
+  .form-actions {
+    border-color: #718096;
+
+    .btn-secondary {
+      background: #4a5568;
+      color: #e9ecef;
+      border-color: #718096;
+
+      &:hover {
+        background: #718096;
+      }
+    }
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .vente-form-container,
+  .vente-info {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+
+  .low-stock {
+    animation: none;
+  }
+}
+
+
+select:focus-visible,
+input:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #2c5530;
+  outline-offset: 2px;
+}

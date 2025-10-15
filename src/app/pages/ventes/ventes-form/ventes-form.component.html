@@ -1,0 +1,79 @@
+<div class="vente-form-container">
+  <h3>Nouvelle Vente</h3>
+
+  <form [formGroup]="formulaireVente" (ngSubmit)="onSubmit()">
+
+    <!-- Sélection d'un médicament -->
+    <div class="form-group">
+      <label for="medicamentId">Médicament *</label>
+      <select
+        id="medicamentId"
+        formControlName="medicamentId"
+        [class.error]="controles['medicamentId'].invalid && (controles['medicamentId'].dirty || controles['medicamentId'].touched)">
+        <option value="">Sélectionnez un médicament</option>
+        <option *ngFor="let medicament of medicamentsDisponibles" [value]="medicament.id">
+          {{ medicament.nom }} - {{ medicament.prix | currency:'XOF':'symbol' }} (Stock: {{ medicament.quantite }})
+        </option>
+      </select>
+
+      <div *ngIf="controles['medicamentId'].invalid && (controles['medicamentId'].dirty || controles['medicamentId'].touched)" class="error-messages">
+        <div *ngIf="controles['medicamentId'].errors?.['required']">Le médicament est obligatoire</div>
+      </div>
+    </div>
+
+    <!-- Quantité -->
+    <div class="form-group">
+      <label for="quantite">Quantité *</label>
+      <input
+        type="number"
+        id="quantite"
+        formControlName="quantite"
+        min="1"
+        [class.error]="controles['quantite'].invalid && (controles['quantite'].dirty || controles['quantite'].touched)">
+
+      <div *ngIf="controles['quantite'].invalid && (controles['quantite'].dirty || controles['quantite'].touched)" class="error-messages">
+        <div *ngIf="controles['quantite'].errors?.['required']">La quantité est obligatoire</div>
+        <div *ngIf="controles['quantite'].errors?.['min']">La quantité doit être au moins 1</div>
+        <div *ngIf="controles['quantite'].errors?.['stockInsuffisant']">{{ messageErreur() }}</div>
+      </div>
+    </div>
+
+    <!-- Informations sur les  vente -->
+    <div *ngIf="medicamentSelectionne" class="vente-info">
+      <div class="info-item">
+        <span>Prix unitaire:</span>
+        <strong>{{ medicamentSelectionne.prix | currency:'XOF':'symbol' }}</strong>
+      </div>
+      <div class="info-item">
+        <span>Prix total:</span>
+        <strong>{{ getPrixTotal() | currency:'XOF':'symbol' }}</strong>
+      </div>
+      <div class="info-item">
+        <span>Stock restant après vente:</span>
+        <strong [class.low-stock]="getStockRestant() < 10">{{ getStockRestant() }}</strong>
+      </div>
+    </div>
+
+    <!-- Message d'erreur général -->
+    <div *ngIf="messageErreur() && !controles['quantite'].errors?.['stockInsuffisant']" class="error-message">
+      {{ messageErreur() }}
+    </div>
+
+    <!-- Boutons -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="!formulaireVente.valid || isLoading">
+        {{ isLoading ? 'Enregistrement...' : 'Enregistrer la vente' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onAnnuler()">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

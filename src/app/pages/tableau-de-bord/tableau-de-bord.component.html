@@ -1,0 +1,68 @@
+<!-- tableau-de-bord.component.html -->
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2>Tableau de Bord PharmaTrack</h2>
+    <button (click)="rafraichir()" class="btn-refresh" title="Rafraîchir">
+      🔄 Actualiser
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    Chargement des données...
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMessage && !isLoading" class="error-message">
+    {{ errorMessage }}
+    <button (click)="rafraichir()" class="btn-retry">Réessayer</button>
+  </div>
+
+  <!-- Contenu principal -->
+  <div *ngIf="!isLoading && !errorMessage" class="dashboard-content">
+
+    <!-- Cartes statistiques -->
+    <div class="stats-cards">
+      <div class="stat-card revenue">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <h3>Chiffre d'Affaires du Jour</h3>
+          <p class="stat-value">{{ chiffreAffairesJour | currency:'XOF':'symbol':'1.0-0' }}</p>
+          <p class="stat-date">au {{ today | date:'dd/MM/yyyy' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card sales">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <h3>Nombre de Ventes du Jour</h3>
+          <p class="stat-value">{{ nombreVentesJour }}</p>
+          <p class="stat-date">ventes aujourd'hui</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alertes de rupture -->
+    <div class="alertes-section" *ngIf="medicamentsRupture.length > 0">
+      <h3>⚠️ Alertes de Rupture (Stock < 10)</h3>
+      <div class="alerte-list">
+        <div *ngFor="let medicament of medicamentsRupture" class="alerte-item">
+          <strong>{{ medicament.nom }}</strong>
+          (Catégorie: {{ medicament.categorie }}) -
+          Stock actuel: {{ medicament.quantite }} unités
+          <span class="stock-warning" *ngIf="medicament.quantite === 0">- RUPTURE</span>
+          <span class="stock-warning" *ngIf="medicament.quantite > 0 && medicament.quantite < 5">- STOCK CRITIQUE</span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="medicamentsRupture.length === 0" class="no-alert">
+      <p>✅ Pas de rupture de stock pour le moment</p>
+    </div>
+
+
+    <div *ngIf="nombreVentesJour === 0" class="no-sales">
+      <p>📊 Aucune vente na été enregistrée aujourd'hui</p>
+    </div>
+  </div>
+</div>

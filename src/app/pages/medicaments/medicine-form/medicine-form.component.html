@@ -1,0 +1,65 @@
+<div class="conteneur-formulaire-medicament">
+  <h3>{{ titreFormulaire }}</h3>
+
+  <form [formGroup]="medicamentForm" (ngSubmit)="onSubmit()">
+    <div class="form-groupe">
+      <label for="nom">Nom du médicament *</label>
+      <input id="nom" type="text" formControlName="nom">
+      <div *ngIf="f['nom'].invalid && (f['nom'].dirty || f['nom'].touched)" class="erreur">
+        <div *ngIf="f['nom'].errors?.['required']">Le nom est obligatoire.</div>
+        <div *ngIf="f['nom'].errors?.['minlength']">Le nom doit avoir au moins 2 caractères.</div>
+      </div>
+    </div>
+
+    <div class="form-groupe">
+      <label for="categorie">Catégorie *</label>
+      <input id="categorie" type="text" formControlName="categorie">
+      <div *ngIf="f['categorie'].invalid && (f['categorie'].dirty || f['categorie'].touched)" class="erreur">
+        <div *ngIf="f['categorie'].errors?.['required']">La catégorie est obligatoire.</div>
+      </div>
+    </div>
+
+    <div class="form-groupe">
+      <label for="prix">Prix (XOF) *</label>
+      <input id="prix" type="number" formControlName="prix" min="1">
+      <div *ngIf="f['prix'].invalid && (f['prix'].dirty || f['prix'].touched)" class="erreur">
+        <div *ngIf="f['prix'].errors?.['required']">Le prix est obligatoire.</div>
+        <div *ngIf="f['prix'].errors?.['min']">Le prix doit être supérieur à zéro.</div>
+      </div>
+    </div>
+
+    <div class="form-groupe">
+      <label for="quantite">Quantité en stock *</label>
+      <input id="quantite" type="number" formControlName="quantite" min="0">
+      <div *ngIf="f['quantite'].invalid && (f['quantite'].dirty || f['quantite'].touched)" class="erreur">
+        <div *ngIf="f['quantite'].errors?.['required']">veuille renseigne la quantite.</div>
+        <div *ngIf="f['quantite'].errors?.['min']">On peut pas avoir une quantite negative.</div>
+      </div>
+    </div>
+
+    <div class="form-groupe">
+      <label for="dateExpiration">Date d'expiration *</label>
+      <input id="dateExpiration" type="date" formControlName="dateExpiration">
+      <div *ngIf="f['dateExpiration'].invalid && (f['dateExpiration'].dirty || f['dateExpiration'].touched)" class="erreur">
+        <div *ngIf="f['dateExpiration'].errors?.['required']">La date d'expiration est oblige.</div>
+      </div>
+    </div>
+
+    <div class="form-groupe">
+      <label for="seuilAlerte">Seuil d'alerte *</label>
+      <input id="seuilAlerte" type="number" formControlName="seuilAlerte" min="1">
+      <div *ngIf="f['seuilAlerte'].invalid && (f['seuilAlerte'].dirty || f['seuilAlerte'].touched)" class="erreur">
+        <div *ngIf="f['seuilAlerte'].errors?.['required']">Le seuil d'alerte est obligatoire.</div>
+        <div *ngIf="f['seuilAlerte'].errors?.['min']">Le seuil doit être au moins 1.</div>
+      </div>
+    </div>
+
+    <div class="actions-formulaire">
+      <button type="submit" [disabled]="medicamentForm.invalid || isLoading" class="bouton-primaire">
+        <span *ngIf="isLoading">Chargement...</span>
+        <span *ngIf="!isLoading">{{ isEditing ? 'Modifier' : 'Ajouter' }}</span>
+      </button>
+      <button type="button" (click)="onAnnuler()" class="bouton-secondaire">Annuler</button>
+    </div>
+  </form>
+</div>

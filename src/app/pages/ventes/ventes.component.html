@@ -1,0 +1,56 @@
+<div class="ventes-container">
+  <h2>Gestion des Ventes</h2>
+
+
+  <div class="stats-rapides">
+    <div class="stat-item">
+      <div class="stat-valeur">13,600 F</div>
+      <div class="stat-label">CA Aujourd'hui</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-valeur">9</div>
+      <div class="stat-label">Ventes du jour</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-valeur">3</div>
+      <div class="stat-label">Alertes stock</div>
+    </div>
+  </div>
+
+  
+  <div class="onglets">
+    <button
+      [class.active]="modeAffichage === 'formulaire'"
+      (click)="changerAffichage('formulaire')">
+      Nouvelle Vente
+    </button>
+    <button
+      [class.active]="modeAffichage === 'historique'"
+      (click)="changerAffichage('historique')">
+      Historique des Ventes
+    </button>
+  </div>
+
+  
+  <div *ngIf="showSuccessMessage" class="ventes-status">
+    <div class="success-message">
+      Vente enregistrée avec succès !
+    </div>
+  </div>
+
+
+  <div class="ventes-content">
+    
+    <div *ngIf="modeAffichage === 'formulaire'" class="formulaire-mode">
+      <app-ventes-form
+        (venteSoumise)="venteEnregistree()"
+        (annulation)="onAnnulationVente()">
+      </app-ventes-form>
+    </div>
+
+    
+    <div *ngIf="modeAffichage === 'historique'" class="historique-mode">
+      <app-ventes-list></app-ventes-list>
+    </div>
+  </div>
+</div>

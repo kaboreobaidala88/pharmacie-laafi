@@ -1,0 +1,99 @@
+{
+  "medicaments": [
+    {
+      "id": "1",
+      "nom": "Paracétamol",
+      "categorie": "Antidouleur",
+      "prix": 500,
+      "quantite": 81,
+      "dateExpiration": "2024-12-31"
+    },
+    {
+      "id": "2",
+      "nom": "Ibuprofène",
+      "categorie": "Anti-inflammatoire",
+      "prix": 800,
+      "quantite": 49,
+      "dateExpiration": "2024-11-30"
+    },
+    {
+      "id": "dd50",
+      "nom": "eferalgan",
+      "categorie": "antibiotique",
+      "prix": 200,
+      "quantite": 12,
+      "dateExpiration": "2030-12-12",
+      "seuilAlerte": 10
+    }
+  ],
+  "ventes": [
+    {
+      "id": "9e8d",
+      "medicamentId": 1,
+      "medicamentNom": "Paracétamol",
+      "quantite": 1,
+      "prixUnitaire": 500,
+      "montantTotal": 500,
+      "date": "2025-10-10"
+    },
+    {
+      "id": "9ef2",
+      "medicamentId": 1,
+      "medicamentNom": "Paracétamol",
+      "quantite": 3,
+      "prixUnitaire": 500,
+      "montantTotal": 1500,
+      "date": "2025-10-10"
+    },
+    {
+      "id": "f162",
+      "medicamentId": 1,
+      "medicamentNom": "Paracétamol",
+      "quantite": 12,
+      "prixUnitaire": 500,
+      "montantTotal": 6000,
+      "date": "2025-10-10"
+    },
+    {
+      "id": "fbf1",
+      "medicamentId": 1,
+      "medicamentNom": "Paracétamol",
+      "quantite": 2,
+      "prixUnitaire": 500,
+      "montantTotal": 1000,
+      "date": "2025-10-11"
+    },
+    {
+      "id": "fae3",
+      "medicamentId": 1,
+      "medicamentNom": "Paracétamol",
+      "quantite": 1,
+      "prixUnitaire": 500,
+      "montantTotal": 500,
+      "date": "2025-10-11"
+    },
+    {
+      "id": "0cb3",
+      "medicamentId": 2,
+      "medicamentNom": "Ibuprofène",
+      "quantite": 1,
+      "prixUnitaire": 800,
+      "montantTotal": 800,
+      "date": "2025-10-11"
+    }
+  ],
+  "utilisateurs": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "username": "user",
+      "password": "user123",
+      "role": "user"
+    }
+  ]
+}

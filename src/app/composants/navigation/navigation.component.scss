@@ -1,0 +1,55 @@
+.barre-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #28a745;  // la couloir vert pour la bare de navigation
+  padding: 10px 20px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.liens-navigation {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.liens-navigation li {
+  margin-right: 20px;
+}
+
+.liens-navigation a {
+  color: white;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.liens-navigation a:hover {
+  background-color: #38b755;
+}
+
+.active-link {
+  background-color: #1e8735;
+}
+
+.btn-deconnexion {
+  background-color: #dc3545; // Rouge pour Déconnexion
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-deconnexion:hover {
+  background-color: #c82333;
+}

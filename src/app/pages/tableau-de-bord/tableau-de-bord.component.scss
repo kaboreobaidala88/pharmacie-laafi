@@ -1,0 +1,66 @@
+.tableau-de-bord {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #007bff;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.indicateurs-cles {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40px;
+}
+
+.indicateur {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 45%;
+  text-align: center;
+}
+
+.indicateur h3 {
+  color: #333;
+  font-size: 1.2em;
+}
+
+.valeur {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.alertes {
+  margin-top: 40px;
+  padding: 20px;
+  border: 1px solid #ffc107;
+  border-left: 5px solid #ffc107;
+  background-color: #df0b0bb6;
+  border-radius: 8px;
+}
+
+.alertes h3 {
+  color: #e3204afa;
+  margin-bottom: 15px;
+}
+
+.alerte-item {
+  list-style: none;
+  padding: 8px 0;
+  border-bottom: 1px dashed #ffd700;
+}
+
+.stock-faible {
+  color: red;
+  font-weight: bold;
+}
+
+.pas-d-alerte {
+  color: green;
+  font-style: italic;
+}

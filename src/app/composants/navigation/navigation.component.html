@@ -1,0 +1,13 @@
+<nav *ngIf="estConnecte()" class="barre-navigation">
+  <div class="logo">PharmaTrack Laafi</div>
+  
+  <ul class="liens-navigation">
+    <li *ngFor="let lien of liens">
+      <a [routerLink]="lien.path" routerLinkActive="active-link">{{ lien.label }}</a>
+    </li>
+  </ul>
+  
+  <button (click)="deconnexion()" class="btn-deconnexion">
+    Déconnexion
+  </button>
+</nav>

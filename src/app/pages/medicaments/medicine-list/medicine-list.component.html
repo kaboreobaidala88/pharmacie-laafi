@@ -1,0 +1,65 @@
+<div class="conteneur-liste-medicaments">
+
+  <div class="barre-recherche">
+    <input
+      type="text"
+      placeholder="Rechercher par nom ou catégorie..."
+      [(ngModel)]="termeRecherche"
+      (input)="filtrerMedicaments()"
+      class="champ-recherche">
+    >
+
+    <button
+      (click)="reinitialiserRecherche()"
+      class="bouton-reinitialiser">
+      Réinitialiser
+    </button>
+  </div>
+
+  <!-- Liste des médicaments -->
+  <div class="tableau-medicaments">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Catégorie</th>
+          <th>Quantité</th>
+          <th>Prix</th>
+          <th>Expiration</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr *ngFor="let medicament of medicamentsFiltres" class="ligne-medicament">
+          <td>{{ medicament.nom }}</td>
+          <td>{{ medicament.categorie }}</td>
+          <td [class.alerte-rupture]="medicament.quantite < (medicament.seuilAlerte || 10)">
+            {{ medicament.quantite }}
+          </td>
+          <td>{{ medicament.prix }} FCFA</td>
+          <td>{{ medicament.dateExpiration | date:'dd/MM/yyyy' }}</td>
+          <td class="actions">
+            <button
+              (click)="onModifier(medicament)"
+              class="bouton-modifier">
+              Modifier
+            </button>
+            <button
+              (click)="onSupprimer(medicament.id)"
+              class="bouton-supprimer">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+
+        <tr *ngIf="medicamentsFiltres.length === 0">
+          <td colspan="6" class="aucun-resultat">
+            {{ termeRecherche ? 'Aucun médicament ne correspond à votre recherche' : 'Aucun médicament disponible' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,476 @@
+.ventes-list {
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.5s ease-out;
+
+  h3 {
+    color: #2c5530;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 2px solid #e8f5e8;
+    padding-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    &::before {
+      content: "📋";
+      font-size: 1.3rem;
+    }
+  }
+}
+
+
+.liste-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  .stats-rapides {
+    display: flex;
+    gap: 20px;
+
+    .stat {
+      background: #f8f9fa;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border-left: 4px solid #2c5530;
+
+      .stat-valeur {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2c5530;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+      }
+    }
+  }
+
+  .filtres {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    select {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      font-size: 0.9rem;
+
+      &:focus {
+        outline: none;
+        border-color: #2c5530;
+      }
+    }
+  }
+}
+
+
+.table-ventes {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  thead {
+    background: linear-gradient(135deg, #2c5530, #3a6b3a);
+
+    tr {
+      th {
+        padding: 16px 12px;
+        text-align: left;
+        font-weight: 600;
+        color: white;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #1e3a23;
+
+        &:first-child {
+          border-top-left-radius: 10px;
+        }
+
+        &:last-child {
+          border-top-right-radius: 10px;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #e9ecef;
+
+      &:hover {
+        background: #f8f9fa;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      td {
+        padding: 14px 12px;
+        color: #495057;
+        font-size: 0.95rem;
+        border-bottom: 1px solid #f1f3f4;
+
+
+        &:first-child {
+          font-weight: 500;
+          color: #6c757d;
+        }
+
+
+        &:nth-child(2) {
+          font-weight: 600;
+          color: #2c5530;
+        }
+
+
+        &:nth-child(3) {
+          text-align: center;
+          font-weight: 500;
+          background: #e8f5e8;
+          border-radius: 20px;
+          margin: 0 5px;
+          padding: 4px 12px;
+          display: inline-block;
+        }
+
+
+        &:nth-child(4),
+        &:nth-child(5) {
+          text-align: right;
+          font-family: 'Courier New', monospace;
+          font-weight: 600;
+        }
+
+
+        &:last-child {
+          color: #1e3a23;
+          background: linear-gradient(135deg, #e8f5e8, #d4edda);
+          border-radius: 6px;
+          font-size: 1rem;
+        }
+      }
+
+
+      &:nth-child(even) {
+        background: #fafafa;
+
+        &:hover {
+          background: #f1f3f4;
+        }
+      }
+    }
+  }
+}
+
+
+.pas-de-vente {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+  font-size: 1.1rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 2px dashed #dee2e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+
+  &::before {
+    content: "😊";
+    font-size: 3rem;
+    opacity: 0.7;
+  }
+
+  .sous-titre {
+    font-size: 0.9rem;
+    color: #adb5bd;
+    margin-top: 5px;
+  }
+}
+
+
+.chargement {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #2c5530;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.badge-recent {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &.badge-ancient {
+    background: #fff3cd;
+    color: #856404;
+  }
+}
+
+
+.table-footer {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .total-general {
+    font-weight: 700;
+    color: #2c5530;
+    font-size: 1.1rem;
+
+    .montant {
+      font-family: 'Courier New', monospace;
+      background: #2c5530;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    button {
+      padding: 8px 16px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover:not(:disabled) {
+        background: #2c5530;
+        color: white;
+        border-color: #2c5530;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      &.active {
+        background: #2c5530;
+        color: white;
+        border-color: #2c5530;
+      }
+    }
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .table-ventes {
+    font-size: 0.9rem;
+
+    thead tr th,
+    tbody tr td {
+      padding: 12px 8px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .ventes-list {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .liste-header {
+    flex-direction: column;
+    align-items: stretch;
+
+    .stats-rapides {
+      justify-content: space-around;
+    }
+
+    .filtres {
+      justify-content: center;
+    }
+  }
+
+  .table-ventes {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+
+      tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 15px;
+        background: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+        td {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 8px 0;
+          border: none;
+          text-align: right;
+
+          &::before {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #2c5530;
+            text-align: left;
+            flex: 1;
+          }
+
+
+          &:last-child {
+            background: none;
+            font-weight: 700;
+            color: #2c5530;
+          }
+        }
+      }
+    }
+  }
+
+  .table-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ventes-list {
+    padding: 10px;
+
+    h3 {
+      font-size: 1.3rem;
+    }
+  }
+
+  .liste-header .stats-rapides {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pas-de-vente {
+    padding: 40px 15px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .ventes-list {
+    background: #2d3748;
+    color: #e9ecef;
+  }
+
+  .table-ventes {
+    thead {
+      background: linear-gradient(135deg, #1e3a23, #2c5530);
+    }
+
+    tbody tr {
+      border-color: #4a5568;
+
+      &:hover {
+        background: #4a5568;
+      }
+
+      td {
+        color: #e9ecef;
+        border-color: #4a5568;
+
+        &:nth-child(2) {
+          color: #4dab7d;
+        }
+
+        &:last-child {
+          background: linear-gradient(135deg, #2d4a3a, #1e3a23);
+          color: #4dab7d;
+        }
+      }
+    }
+  }
+
+  .pas-de-vente {
+    background: #4a5568;
+    border-color: #718096;
+    color: #a0aec0;
+  }
+}
